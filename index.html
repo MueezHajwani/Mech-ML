@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bearing Stress Prediction - XAI Model</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+      body {
+        font-family: "Inter", sans-serif;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      }
+
+      .card-shadow {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      .input-focus:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+      }
+
+      .btn-predict {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .btn-predict:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+      }
+
+      .btn-predict:active {
+        transform: translateY(0);
+      }
+
+      .result-appear {
+        animation: fadeInUp 0.5s ease-out;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-gray-50 min-h-screen">
+    <!-- Project Title Banner -->
+    <div class="gradient-bg text-white py-8 md:py-12 px-4">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-2xl md:text-4xl font-bold mb-2 leading-tight">
+          Explainable AI (XAI) for Interpretable FEA–ML Models
+        </h1>
+        <p class="text-lg md:text-xl opacity-90">Bearing Stress–Deformation Prediction</p>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-6xl mx-auto px-4 py-8 md:py-12">
+      <!-- Prediction Section -->
+      <div class="bg-white rounded-2xl card-shadow p-6 md:p-8 mb-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-6 text-center">
+          Stress Prediction Tool
+        </h2>
+
+        <div class="max-w-md mx-auto">
+          <form id="predictionForm" class="space-y-6">
+            <!-- Input Field -->
+            <div>
+              <label for="cyclesInput" class="block text-sm font-semibold text-gray-700 mb-2">
+                Enter Cycles (RPM)
+              </label>
+              <input
+                type="number"
+                id="cyclesInput"
+                min="1"
+                max="10000000"
+                step="1"
+                placeholder="e.g., 1000"
+                class="w-full px-4 py-3 border-2 border-gray-300 rounded-lg text-lg input-focus transition-all"
+                required
+              />
+              <p class="text-xs text-gray-500 mt-1">Valid range: 1 to 10,000,000</p>
+            </div>
+
+            <!-- Predict Button -->
+            <button
+              type="submit"
+              class="w-full btn-predict text-white font-semibold py-3 px-6 rounded-lg text-lg"
+            >
+              Calculate Stress
+            </button>
+          </form>
+
+          <!-- Result Display -->
+          <div
+            id="resultSection"
+            class="hidden mt-8 p-6 bg-gradient-to-r from-purple-50 to-blue-50 rounded-xl border-2 border-purple-200"
+          >
+            <h3 class="text-lg font-semibold text-gray-700 mb-2">Predicted Result:</h3>
+            <div class="text-3xl md:text-4xl font-bold text-purple-600" id="stressOutput">
+              <!-- Result will be displayed here -->
+            </div>
+            <p class="text-sm text-gray-600 mt-1">Alternating Stress (MPa)</p>
+          </div>
+
+          <!-- Error Display -->
+          <div
+            id="errorSection"
+            class="hidden mt-8 p-4 bg-red-50 border-2 border-red-200 rounded-xl"
+          >
+            <p class="text-red-600 font-medium" id="errorMessage"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Team Members Section -->
+      <div class="bg-white rounded-2xl card-shadow p-6 md:p-8">
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-800 mb-8 text-center">Team Members</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Team Member 1 -->
+          <div
+            class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-xl p-6 text-center border-2 border-purple-100 hover:border-purple-300 transition-all"
+          >
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-purple-400 to-blue-400 rounded-full mx-auto mb-4 flex items-center justify-center"
+            >
+              <span class="text-white text-2xl font-bold">JQ</span>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-800">Junaid Qureshi</h3>
+          </div>
+
+          <!-- Team Member 2 -->
+          <div
+            class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-xl p-6 text-center border-2 border-purple-100 hover:border-purple-300 transition-all"
+          >
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-purple-400 to-blue-400 rounded-full mx-auto mb-4 flex items-center justify-center"
+            >
+              <span class="text-white text-2xl font-bold">MM</span>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-800">Moin Mujawar</h3>
+          </div>
+
+          <!-- Team Member 3 -->
+          <div
+            class="bg-gradient-to-br from-purple-50 to-blue-50 rounded-xl p-6 text-center border-2 border-purple-100 hover:border-purple-300 transition-all"
+          >
+            <div
+              class="w-20 h-20 bg-gradient-to-br from-purple-400 to-blue-400 rounded-full mx-auto mb-4 flex items-center justify-center"
+            >
+              <span class="text-white text-2xl font-bold">BD</span>
+            </div>
+            <h3 class="text-xl font-semibold text-gray-800">Baseem Dabholkar</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="text-center py-8 text-gray-600">
+      <p>&copy; 2025 Bearing Stress Prediction Project</p>
+    </div>
+
+    <script>
+      // Model coefficients will be loaded here
+      let modelCoefficients = null;
+
+      // Load model coefficients from JSON
+      async function loadModelCoefficients() {
+        try {
+          const response = await fetch("model_coefficients.json");
+          modelCoefficients = await response.json();
+          console.log("Model loaded successfully:", modelCoefficients);
+        } catch (error) {
+          console.error("Error loading model:", error);
+          showError(
+            "Failed to load the prediction model. Please ensure model_coefficients.json exists."
+          );
+        }
+      }
+
+      // Prediction function using polynomial regression
+      function predictStress(cycles) {
+        if (!modelCoefficients) {
+          throw new Error("Model not loaded");
+        }
+
+        // Apply log transformation
+        const cyclesLog = Math.log10(cycles);
+
+        // Calculate polynomial features
+        let features = [1]; // First element is always 1 for intercept
+        for (let i = 1; i <= modelCoefficients.degree; i++) {
+          features.push(Math.pow(cyclesLog, i));
+        }
+
+        // Calculate prediction (log scale)
+        let stressLog = modelCoefficients.intercept;
+        for (let i = 0; i < modelCoefficients.coefficients.length; i++) {
+          stressLog += modelCoefficients.coefficients[i] * features[i];
+        }
+
+        // Convert back from log scale
+        const stress = Math.pow(10, stressLog);
+
+        return stress;
+      }
+
+      // Form submission handler
+      document.getElementById("predictionForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const cyclesInput = document.getElementById("cyclesInput");
+        const cycles = parseFloat(cyclesInput.value);
+
+        // Validate input
+        if (isNaN(cycles) || cycles < 1 || cycles > 10000000) {
+          showError("Please enter a valid number between 1 and 10,000,000");
+          return;
+        }
+
+        try {
+          // Make prediction
+          const stress = predictStress(cycles);
+
+          // Display result
+          showResult(stress);
+        } catch (error) {
+          showError("Error making prediction: " + error.message);
+        }
+      });
+
+      // Show result
+      function showResult(stress) {
+        const resultSection = document.getElementById("resultSection");
+        const errorSection = document.getElementById("errorSection");
+        const stressOutput = document.getElementById("stressOutput");
+
+        // Hide error, show result
+        errorSection.classList.add("hidden");
+        resultSection.classList.remove("hidden");
+        resultSection.classList.add("result-appear");
+
+        // Format and display stress value
+        stressOutput.textContent = stress.toFixed(2);
+      }
+
+      // Show error
+      function showError(message) {
+        const resultSection = document.getElementById("resultSection");
+        const errorSection = document.getElementById("errorSection");
+        const errorMessage = document.getElementById("errorMessage");
+
+        // Hide result, show error
+        resultSection.classList.add("hidden");
+        errorSection.classList.remove("hidden");
+        errorMessage.textContent = message;
+      }
+
+      // Load model on page load
+      loadModelCoefficients();
+    </script>
+  </body>
+</html>
